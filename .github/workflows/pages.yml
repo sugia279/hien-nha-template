@@ -3,14 +3,16 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -46,3 +48,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  verification:
+    name: Template verification
+    if: always()
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require actual build success
+        env:
+          PR_DRAFT: ${{ github.event.pull_request.draft || false }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          test "$PR_DRAFT" != true
+          test "$BUILD" = success
