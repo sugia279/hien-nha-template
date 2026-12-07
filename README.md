@@ -1,6 +1,12 @@
-# Hiên Nhà của bạn
+# Nhà Tui của bạn
 
 Đây là blog Static Only độc lập: cấu hình, nội dung và ảnh thuộc repository của bạn. Core được ghim bằng bốn package tarball có phiên bản/hash; không cần registry riêng hay backend chung. Không sửa source Astro để đổi tên, màu, banner hoặc nội dung.
+
+## Trình hướng dẫn thiết lập và bảo trì
+
+Trong Bàn viết, mục **Chuẩn bị thiết lập (chạy thử)** chỉ đọc cấu hình đã tải và lập kế hoạch các bước cho Static Only; Full Blog chỉ là kế hoạch, chưa bật. Nút Kiểm tra workspace chỉ đọc trạng thái Git trên máy này khi bạn bấm. Trình hướng dẫn không tạo repository/tài khoản, không gửi yêu cầu tới nhà cung cấp, không đổi file/Git và không deploy. Nó không biết repository công khai hay riêng tư, tài khoản hay gói dịch vụ của bạn. Hiện chỉ hỗ trợ GitHub Pages; repository riêng tư không làm website thành riêng tư.
+
+Sau trình hướng dẫn, các bước vẫn tách riêng và do bạn chủ động: chỉnh giao diện/địa chỉ → Lưu → Xem trước → bật xuất bản → Git commit → push → GitHub Actions deploy. Lưu không phải commit, commit không phải push, push không phải deploy; xem kết quả thật trong Actions. Bảo trì nội dung mẫu: sửa/thêm một bài trong Những trang viết, Lưu, xem trước rồi commit/push như trên. Không có bảo đảm website riêng tư, backup/khôi phục hay dịch vụ miễn phí mãi mãi. Bản Studio này không nâng cấp Core và không tự cập nhật website đã có.
 
 ## Bắt đầu
 

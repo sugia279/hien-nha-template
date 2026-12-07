@@ -1,0 +1,232 @@
+<details id="setup-wizard" class="setup-wizard">
+  <summary>
+    <span id="setup-heading">Chuẩn bị thiết lập (chạy thử)</span>
+  </summary>
+  <section aria-labelledby="setup-heading">
+    <p class="help">
+      Trình hướng dẫn chỉ đọc trạng thái đã tải và lập kế hoạch. Chỉ khi bạn bấm
+      “Kiểm tra workspace” mới đọc trạng thái Git trên máy này; không đổi file,
+      Git, nhà cung cấp hay xuất bản.
+    </p>
+    <fieldset>
+      <legend>Chọn chế độ</legend>
+      <label class="check">
+        <input type="radio" name="setup-mode" value="static" checked />
+        Static Only — website tĩnh, không cần backend
+      </label>
+      <label class="check">
+        <input type="radio" name="setup-mode" value="full" />
+        Full Blog — kế hoạch chuẩn bị (chưa bật)
+      </label>
+    </fieldset>
+    <p id="setup-summary" role="status">
+      Đang chờ trạng thái workspace…
+    </p>
+    <p class="setup-target">
+      <span>Địa chỉ website của bạn:</span>
+      <strong id="setup-target" data-owner-text>
+        —
+      </strong>
+    </p>
+    <h3>Các bước</h3>
+    <ol id="setup-steps"></ol>
+    <section
+      id="setup-hosting"
+      class="setup-hosting"
+      aria-labelledby="setup-hosting-heading"
+    >
+      <h3 id="setup-hosting-heading">Chọn nơi đặt website</h3>
+      <ul>
+        <li>
+          GitHub Pages phù hợp với website công khai đơn giản. Đây là cách duy
+          nhất Bàn viết đang hỗ trợ.
+        </li>
+        <li>
+          Nếu repository của bạn để riêng tư, hoặc bạn dùng Preset Gia đình hay
+          Doanh nghiệp: nên ưu tiên Cloudflare nếu khả thi với bạn. Bàn viết
+          chưa có cách đưa website lên Cloudflare.
+        </li>
+        <li>
+          Repository riêng tư không làm website thành riêng tư: website thường
+          vẫn công khai với mọi người. Trong Static Only, ONLY_ME chỉ ẩn bài
+          khỏi website.
+        </li>
+        <li>
+          Full Blog: dù đặt website ở đâu, quyền xem bài riêng, sao lưu và khôi
+          phục vẫn chưa có và chưa xác minh.
+        </li>
+      </ul>
+      <p class="help">
+        Bàn viết không biết repository của bạn công khai hay riêng tư, cũng
+        không biết tài khoản hay gói dịch vụ của bạn, và không đoán từ địa chỉ
+        website.
+      </p>
+    </section>
+    <section class="setup-git" aria-labelledby="setup-git-heading">
+      <h3 id="setup-git-heading">Workspace trên máy này (chỉ đọc)</h3>
+      <p id="setup-git-status" role="status" data-state="idle">
+        Chưa kiểm tra workspace. Bấm “Kiểm tra workspace” để đọc trạng thái Git
+        trên máy này (chỉ đọc).
+      </p>
+      <p class="help">
+        Chỉ là quan sát cục bộ lúc bạn bấm, không tự cập nhật. Không xác nhận
+        GitHub, quyền truy cập, Pages, bảo mật hay website đã deploy.
+      </p>
+      <button
+        type="button"
+        id="setup-git-check"
+        aria-describedby="setup-git-status"
+      >
+        Kiểm tra workspace
+      </button>
+    </section>
+    <details id="setup-advanced" class="setup-advanced">
+      <summary>Chi tiết nâng cao (khi cần khắc phục sự cố)</summary>
+      <p class="help">
+        Thông tin kỹ thuật đọc từ workspace, chỉ để đối chiếu. Không cần cho các
+        bước chính.
+      </p>
+      <dl id="setup-facts"></dl>
+      <dl id="setup-git-facts" hidden></dl>
+      <p class="help">
+        Repository: tọa độ GitHub cấu hình trong Git cục bộ khớp địa chỉ đã lưu
+        — không chứng minh repository tồn tại, chủ sở hữu hay quyền truy cập.
+        origin/main: bản theo dõi lưu trên máy từ lần lấy về trước, không phải
+        trạng thái GitHub mới nhất.
+      </p>
+      <p class="help">
+        Ghi chú kỹ thuật Full Blog (chưa thiết lập, chưa xác minh): đăng nhập
+        email qua SMTP/OAuth, quyền truy cập bằng Grants/RLS/RPC và Storage
+        riêng tư, rủi ro phiên JWT.
+      </p>
+      <p class="help" id="setup-hosting-tech">
+        Ghi chú kỹ thuật hosting (theo tài liệu chính thức, chưa thử trên tài
+        khoản nào): Cloudflare Workers Static Assets phục vụ thư mục output đã
+        build, không cần Worker tùy chỉnh cho site tĩnh; URL chính xác, base
+        path và định tuyến thư mục con phải được cấu hình rõ và xem lại. Kết nối
+        Git cần GitHub App được cài với quyền vào đúng repository và được bạn
+        cho phép; khi đã kết nối, mỗi lần push có thể tự deploy, nên cần phạm vi
+        được duyệt riêng. Quota, giới hạn build, điều khoản và chi phí của tài
+        khoản: CHƯA XÁC MINH. GitHub Pages với repository riêng tư cần gói đủ
+        điều kiện và website vẫn có thể công khai. Bàn viết chưa tích hợp deploy
+        Cloudflare và không gửi yêu cầu nào tới nhà cung cấp.
+      </p>
+    </details>
+    <p id="setup-resume" class="help" role="status"></p>
+    <button type="button" id="setup-reset">
+      Quên lựa chọn đã nhớ
+    </button>
+  </section>
+</details>
+<style is:global>
+  .setup-wizard {
+    margin: 20px 0 0;
+    border: 1px solid #dbe1d7;
+    border-radius: 9px;
+    background: #f8faf5;
+  }
+  .setup-wizard > summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-weight: 600;
+  }
+  .setup-wizard > summary:focus-visible {
+    outline: 3px solid #b46c2e;
+    outline-offset: 3px;
+  }
+  .setup-wizard > section {
+    padding: 0 16px 16px;
+    border-bottom: 0;
+  }
+  .setup-wizard fieldset {
+    border: 1px solid #e1e7dc;
+    border-radius: 7px;
+    margin: 0 0 12px;
+  }
+  .setup-wizard legend {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .setup-wizard dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 12px;
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+  .setup-wizard dt {
+    color: #506252;
+  }
+  .setup-wizard dd {
+    margin: 0;
+  }
+  .setup-wizard dd,
+  .setup-wizard li,
+  .setup-target {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .setup-target strong {
+    font-size: 15px;
+  }
+  .setup-advanced {
+    margin: 12px 0;
+    font-size: 12px;
+  }
+  .setup-advanced > summary {
+    cursor: pointer;
+    color: #506252;
+  }
+  .setup-advanced > summary:focus-visible {
+    outline: 3px solid #b46c2e;
+    outline-offset: 3px;
+  }
+  .setup-wizard ol {
+    padding-left: 20px;
+    font-size: 12px;
+  }
+  .setup-wizard li {
+    margin-bottom: 6px;
+  }
+  .setup-hosting {
+    margin: 12px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .setup-hosting h3 {
+    margin: 0 0 6px;
+  }
+  .setup-hosting ul {
+    padding-left: 20px;
+    margin: 0 0 6px;
+  }
+  .setup-git {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #e1e7dc;
+    border-radius: 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .setup-git h3 {
+    margin: 0 0 6px;
+  }
+  .setup-git button[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .setup-git button:focus-visible {
+    outline: 3px solid #b46c2e;
+    outline-offset: 3px;
+  }
+  .setup-wizard li[data-status='not-ready'] strong,
+  #setup-git-status[data-state='not-ready'],
+  #setup-summary[data-state='not-ready'] {
+    color: #8a3b12;
+  }
+  @media (max-width: 520px) {
+    .setup-wizard dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -8,6 +8,7 @@ import {
 } from '@hien-nha/core-config';
 import { applyPreset } from './presets';
 import { createContentEditor, type ContentState } from './content-client';
+import { createSetupWizard } from './setup-client';
 type State = ContentState & {
   site: SiteConfig;
   hosting: HostingConfig;
@@ -29,11 +30,26 @@ let saved: State,
   busy = false;
 const undo: PresentationConfig[] = [];
 let contentEditor: ReturnType<typeof createContentEditor> | undefined;
+// Actual server workspace identity from the latest successful API response.
+let workspace: string | null = null;
+// The Wizard's only request: explicit read-only GET of the existing Git status.
+const wizard = createSetupWizard(() => exchange('git-status'));
 const clone = <T>(v: T): T => structuredClone(v);
 const designDirty = () =>
   saved && JSON.stringify(draft) !== JSON.stringify(saved.site.presentation);
 const dirty = () => designDirty() || !!contentEditor?.dirty();
 async function api(path: string, body?: unknown) {
+  const result = await exchange(path, body);
+  // Only normal successful Studio responses update the shared binding.
+  workspace = result.workspace;
+  return result.value;
+}
+// Returns its own locally parsed workspace header; never touches shared state,
+// so a Wizard GET with a missing/mismatched header cannot poison later renders.
+async function exchange(path: string, body?: unknown) {
+  // Any Studio mutation attempt or saved-state reload clears Wizard Git
+  // evidence before the request is sent.
+  if (body !== undefined || path === 'state') wizard.invalidate();
   const response = await fetch('/api/' + path, {
     method: body === undefined ? 'GET' : 'POST',
     headers: {
@@ -44,7 +60,11 @@ async function api(path: string, body?: unknown) {
   });
   const value = await response.json();
   if (!response.ok) throw Error(value.error || 'Yêu cầu không thành công.');
-  return value;
+  const header = response.headers.get('X-Hien-Nha-Workspace');
+  return {
+    value,
+    workspace: header && /^[a-f0-9]{64}$/.test(header) ? header : null,
+  };
 }
 function message(text: string) {
   uiText(element('message'), text);
@@ -139,6 +159,16 @@ function render() {
       ),
     );
   refresh();
+  wizard.update(
+    {
+      siteId: saved.site.id,
+      hosting: saved.hosting,
+      revision: saved.revision,
+      coreVersion: saved.coreVersion,
+      publicationEnabled: saved.publication?.enabled,
+    },
+    workspace,
+  );
 }
 function capture() {
   if (!saved || busy) return;
