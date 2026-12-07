@@ -20,8 +20,12 @@ import {
   readPackageArchive,
 } from './core-release.mjs';
 
+// Frozen technical trust ID emitted as core-release.json `repository`.
 export const RELEASE_REPOSITORY = 'sugia279/hien-nha-template';
-const api = 'https://api.github.com/repos/' + RELEASE_REPOSITORY;
+// Fixed canonical distribution location after the same-ID rename. Used only
+// for provider requests, exact URL validation and lock navigation; no aliases.
+const DISTRIBUTION_REPOSITORY = 'sugia279/nha-tui-template';
+const api = 'https://api.github.com/repos/' + DISTRIBUTION_REPOSITORY;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (bytes) =>
   JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
@@ -39,7 +43,7 @@ export function nextPatch(version) {
 const tagFor = (version) => 'core-v' + version;
 const assetURL = (version, name) =>
   'https://github.com/' +
-  RELEASE_REPOSITORY +
+  DISTRIBUTION_REPOSITORY +
   '/releases/download/' +
   tagFor(version) +
   '/' +
@@ -193,7 +197,7 @@ export async function fetchRelease(version, transport = downloadPublic) {
   );
   assert(
     release.html_url ===
-      'https://github.com/' + RELEASE_REPOSITORY + '/releases/tag/' + tag,
+      'https://github.com/' + DISTRIBUTION_REPOSITORY + '/releases/tag/' + tag,
   );
   const names = [
     'core-release.json',
@@ -465,7 +469,7 @@ export async function prepareUpdate(
       sourceTree: index.sourceTree,
       distribution:
         'GitHub Releases: ' +
-        RELEASE_REPOSITORY +
+        DISTRIBUTION_REPOSITORY +
         '/' +
         tagFor(manifest.coreVersion),
       packages: index.packages.map(({ id, file, integrity }) => ({
