@@ -8,7 +8,8 @@ export const english: Record<string, string> = {
   'Các cặp chữ/nền được kiểm tra đạt ít nhất 4.5:1. Đây không phải audit accessibility đầy đủ.':
     'Checked text/background pairs reach at least 4.5:1. This is not a full accessibility audit.',
   'Bàn viết': 'Writing desk',
-  'Bàn viết · Hiên Nhà': 'Writing desk · Hiên Nhà',
+  'Nhà Tui Studio': 'Nhà Tui Studio',
+  'Nhà Tui': 'Nhà Tui',
   'Đến phần chỉnh sửa': 'Skip to editor',
   'BÀN VIẾT RIÊNG CỦA BẠN': 'YOUR PRIVATE WRITING DESK',
   'Ngôn ngữ Bàn viết': 'Studio language',
@@ -20,7 +21,7 @@ export const english: Record<string, string> = {
   'Chỉnh sửa': 'Edit',
   'Xem trước ↓': 'Preview ↓',
   'MỘT GÓC NHỎ CỦA RIÊNG BẠN': 'A LITTLE CORNER OF YOUR OWN',
-  'Dọn một hiên nhà.': 'Make yourself at home.',
+  'Dọn nhà của bạn.': 'Make yourself at home.',
   'Chọn màu, đặt tên, thêm một chút mình. Mọi thay đổi ở đây thuộc repository của bạn.':
     'Choose colors, a name and a little of yourself. Every change here belongs to your repository.',
   'Bắt đầu từ một cảm hứng': 'Start with a mood',
@@ -73,7 +74,7 @@ export const english: Record<string, string> = {
   'Nhãn trang chủ': 'Home menu label',
   'Nhãn trang về tôi': 'About menu label',
   'Đảo thứ tự menu': 'Reverse menu order',
-  'Địa chỉ của hiên nhà': 'Your website address',
+  'Địa chỉ nhà của bạn': 'Your website address',
   'Địa chỉ lưu riêng với giao diện. Bước này chưa bật xuất bản hay thay đổi GitHub Pages.':
     'Hosting is saved separately from design. This does not enable publication or change GitHub Pages settings.',
   'Tài khoản GitHub': 'GitHub account',
@@ -234,6 +235,135 @@ export const english: Record<string, string> = {
   'Đã push commit': 'Pushed commit',
   '. Kết quả Actions/deploy chưa được xác minh; mở liên kết để kiểm tra.':
     '. Actions/deployment results are unverified; open the link to check.',
+  'Chuẩn bị thiết lập (chạy thử)': 'Setup preparation (dry run)',
+  'Chọn chế độ': 'Choose a mode',
+  'Static Only — website tĩnh, không cần backend':
+    'Static Only — static website, no backend',
+  'Full Blog — kế hoạch chuẩn bị (chưa bật)':
+    'Full Blog — readiness plan (not enabled)',
+  'Đang chờ trạng thái workspace…': 'Waiting for workspace state…',
+  'Địa chỉ website của bạn:': 'Your website address:',
+  'Chi tiết nâng cao (khi cần khắc phục sự cố)':
+    'Advanced details (for troubleshooting)',
+  'Thông tin kỹ thuật đọc từ workspace, chỉ để đối chiếu. Không cần cho các bước chính.':
+    'Technical facts read from the workspace, for reference only. Not needed for the main steps.',
+  'Ghi chú kỹ thuật Full Blog (chưa thiết lập, chưa xác minh): đăng nhập email qua SMTP/OAuth, quyền truy cập bằng Grants/RLS/RPC và Storage riêng tư, rủi ro phiên JWT.':
+    'Full Blog technical notes (not set up, unverified): email sign-in via SMTP/OAuth, access control with Grants/RLS/RPC and private Storage, JWT session risk.',
+  'Các bước': 'Steps',
+  'Quên lựa chọn đã nhớ': 'Forget remembered choice',
+  'Định danh site': 'Site identifier',
+  'Địa chỉ đã cấu hình': 'Configured address',
+  'Phiên bản Core': 'Core version',
+  'Bản đã lưu (revision)': 'Saved revision',
+  'Xuất bản trong cấu hình': 'Publication in configuration',
+  'Đang bật — chưa xác minh deploy': 'Enabled — deployment unverified',
+  'Đang tắt': 'Disabled',
+  'Đã kiểm tra cục bộ': 'Checked locally',
+  'Chưa sẵn sàng': 'Not ready',
+  'Chưa thực hiện': 'Pending',
+  'Chưa xác minh': 'Unverified',
+  'Bạn quyết định sau': 'Your later decision',
+  'Lưu ý': 'Note',
+  'Chưa sẵn sàng: sửa các mục “Chưa sẵn sàng” trước.':
+    'Not ready: fix the “Not ready” items first.',
+  'Chỉ là kế hoạch: kiểm tra cục bộ không xác nhận GitHub, nhà cung cấp, bảo mật hay website đã deploy.':
+    'Plan only: local checks do not confirm GitHub, providers, security or a deployed website.',
+  'Địa chỉ đã cấu hình hợp lệ theo dạng GitHub Pages. Đây chỉ là kiểm tra cấu hình cục bộ.':
+    'The configured address is valid for GitHub Pages. This is a local configuration check only.',
+  'Địa chỉ hợp lệ nhưng không phải dạng GitHub Pages. Bàn viết hiện chỉ hỗ trợ địa chỉ GitHub Pages; các địa chỉ khác (ví dụ workers.dev của Cloudflare hoặc tên miền riêng) chưa được hỗ trợ ở đây.':
+    'The address is valid but is not a GitHub Pages address. The Studio currently supports GitHub Pages addresses only; other addresses (for example Cloudflare workers.dev or a custom domain) are not supported here.',
+  'Nơi đặt website, repository công khai hay riêng tư, tài khoản và gói dịch vụ — chưa xác minh. Trình hướng dẫn không đoán từ địa chỉ và không liên hệ nhà cung cấp nào.':
+    'Where the website is hosted, whether the repository is public or private, the account and the service plan — unverified. The wizard does not guess from the address and contacts no provider.',
+  'Chọn nơi đặt website': 'Choosing where to host the website',
+  'GitHub Pages phù hợp với website công khai đơn giản. Đây là cách duy nhất Bàn viết đang hỗ trợ.':
+    'GitHub Pages suits a simple public website. It is the only option the Studio currently supports.',
+  'Nếu repository của bạn để riêng tư, hoặc bạn dùng Preset Gia đình hay Doanh nghiệp: nên ưu tiên Cloudflare nếu khả thi với bạn. Bàn viết chưa có cách đưa website lên Cloudflare.':
+    'If your repository is private, or you use the Family or Business Preset: prefer Cloudflare if that is feasible for you. The Studio has no way to put the website on Cloudflare yet.',
+  'Repository riêng tư không làm website thành riêng tư: website thường vẫn công khai với mọi người. Trong Static Only, ONLY_ME chỉ ẩn bài khỏi website.':
+    'A private repository does not make the website private: the website is usually still public to everyone. In Static Only, ONLY_ME only hides posts from the website.',
+  'Full Blog: dù đặt website ở đâu, quyền xem bài riêng, sao lưu và khôi phục vẫn chưa có và chưa xác minh.':
+    'Full Blog: wherever the website is hosted, private-post access, backup and restore are not available yet and unverified.',
+  'Bàn viết không biết repository của bạn công khai hay riêng tư, cũng không biết tài khoản hay gói dịch vụ của bạn, và không đoán từ địa chỉ website.':
+    'The Studio does not know whether your repository is public or private, nor your account or service plan, and does not guess from the website address.',
+  'Ghi chú kỹ thuật hosting (theo tài liệu chính thức, chưa thử trên tài khoản nào): Cloudflare Workers Static Assets phục vụ thư mục output đã build, không cần Worker tùy chỉnh cho site tĩnh; URL chính xác, base path và định tuyến thư mục con phải được cấu hình rõ và xem lại. Kết nối Git cần GitHub App được cài với quyền vào đúng repository và được bạn cho phép; khi đã kết nối, mỗi lần push có thể tự deploy, nên cần phạm vi được duyệt riêng. Quota, giới hạn build, điều khoản và chi phí của tài khoản: CHƯA XÁC MINH. GitHub Pages với repository riêng tư cần gói đủ điều kiện và website vẫn có thể công khai. Bàn viết chưa tích hợp deploy Cloudflare và không gửi yêu cầu nào tới nhà cung cấp.':
+    'Hosting technical notes (from official documentation, not tried on any account): Cloudflare Workers Static Assets serves the built output directory, with no custom Worker needed for a static site; the exact URL, base path and subdirectory routing must be configured explicitly and reviewed. Connecting Git requires the GitHub App installed with access to the right repository and your authorization; once connected, every push can deploy automatically, so it needs a separately approved scope. Account quotas, build limits, terms and costs: UNVERIFIED. GitHub Pages with a private repository requires an eligible plan, and the website may still be public. The Studio has no integrated Cloudflare deployment and sends no request to any provider.',
+  'Địa chỉ vẫn là ví dụ mẫu. Lưu địa chỉ GitHub của bạn ở mục 05 trước.':
+    'The address is still the template example. Save your GitHub address in section 05 first.',
+  'Cấu hình địa chỉ không hợp lệ. Lưu lại địa chỉ ở mục 05 trước.':
+    'The address configuration is invalid. Save the address again in section 05 first.',
+  'Chưa đọc được địa chỉ đã lưu. Tải lại bản đã lưu.':
+    'The saved address could not be read. Reload saved files.',
+  'Đã đọc các file đã lưu trong workspace.':
+    'Saved files were read from the workspace.',
+  'Không đọc được các file đã lưu. Tải lại bản đã lưu (xem Chi tiết nâng cao).':
+    'Saved files could not be read. Reload saved files (see Advanced details).',
+  'Static Only dùng tài khoản GitHub của bạn; không cần thêm dịch vụ lưu bài hay đăng nhập riêng. Không nhập mật khẩu vào Bàn viết.':
+    'Static Only uses your GitHub account; it needs no additional service for storing posts or separate sign-in. Never enter passwords in the Studio.',
+  'Trong Static Only, ONLY_ME chỉ ẩn bài khỏi website, không giữ bí mật: repository GitHub công khai và lịch sử Git vẫn có thể làm lộ bài, nháp và ảnh. Full Blog dự kiến cần quyền truy cập được bảo vệ thật (chưa có, chưa xác minh); nội dung riêng của Full Blog không bao giờ được đưa vào Git.':
+    'In Static Only, ONLY_ME only hides posts from the website and is not confidential: a public GitHub repository and Git history can still expose posts, drafts and images. Full Blog is planned to require real protected access (not available, unverified); private Full Blog content must never enter Git.',
+  'Chuẩn bị tại đây: lưu giao diện và bài viết, tạo bản xem trước rồi tự xem lại trước khi commit ở mục 07.':
+    'Prepare here: save design and stories, build a preview and review it yourself before committing in section 07.',
+  'Full Blog chưa được bật trong Bàn viết này. Kế hoạch không tạo dịch vụ nào và không cần khóa hay mật khẩu.':
+    'Full Blog is not enabled in this Studio. This plan creates no service and needs no keys or passwords.',
+  'Đăng nhập bằng email cho bạn và người đọc — chưa thiết lập, chưa xác minh.':
+    'Email sign-in for you and your readers — not set up, unverified.',
+  'Ai được xem bài: chỉ bạn, bạn bè, hay chặn người khác — phải được kiểm tra mỗi lần xem; chưa xác minh.':
+    'Who can see posts: only you, friends, or blocking others — must be checked on every view; unverified.',
+  'Bài và ảnh riêng tư chỉ người được phép mới xem được — chưa xác minh.':
+    'Private posts and images visible only to permitted people — unverified.',
+  'Rủi ro khi đăng nhập hết hạn hoặc dịch vụ gián đoạn — chưa đo, cần bạn chấp nhận rõ.':
+    'Risks from expiring sign-ins or service outages — not measured; requires your explicit acceptance.',
+  'Chi phí và giới hạn gói miễn phí — chưa đo.':
+    'Costs and free-tier limits — not measured.',
+  'Sao lưu và khôi phục cả bài lẫn ảnh — chưa kiểm tra.':
+    'Backup and restore of both posts and images — not tested.',
+  'Quyền trên repository GitHub và cài đặt Pages chưa được kiểm tra; trình hướng dẫn không truy cập GitHub.':
+    'GitHub repository permissions and Pages settings are not checked; the wizard does not contact GitHub.',
+  'Xuất bản là quyết định riêng của bạn sau này ở mục 07. Trình hướng dẫn không bật xuất bản.':
+    'Publication is your separate later decision in section 07. The wizard does not enable publication.',
+  'Chưa xác minh website đã deploy hay đang hoạt động.':
+    'Whether the website is deployed or working is unverified.',
+  'Đang kiểm tra lựa chọn đã nhớ trong phiên…':
+    'Checking the choice remembered in this session…',
+  'Chưa ghi nhớ lựa chọn trong phiên này.':
+    'No choice is remembered in this session.',
+  'Đã ghi nhớ chế độ trong phiên này (không lưu nội dung hay địa chỉ).':
+    'Mode remembered for this session (no content or address stored).',
+  'Đã khôi phục chế độ đã chọn; kế hoạch được lập lại từ file hiện tại.':
+    'Selected mode restored; the plan was rebuilt from current files.',
+  'File, địa chỉ hoặc workspace đã đổi; lựa chọn cũ bị bỏ và kế hoạch được lập lại.':
+    'Files, address or workspace changed; the old choice was discarded and the plan rebuilt.',
+  'Dữ liệu phiên không hợp lệ đã bị bỏ.': 'Invalid session data was discarded.',
+  'Không thể ghi nhớ lựa chọn (thiếu định danh workspace hoặc bộ nhớ phiên).':
+    'The choice cannot be remembered (missing workspace identity or session storage).',
+  'Đã quên lựa chọn đã nhớ.': 'Remembered choice forgotten.',
+  'Trình hướng dẫn chỉ đọc trạng thái đã tải và lập kế hoạch. Chỉ khi bạn bấm “Kiểm tra workspace” mới đọc trạng thái Git trên máy này; không đổi file, Git, nhà cung cấp hay xuất bản.':
+    'The wizard only reads the loaded state and builds a plan. Only when you press “Check workspace” does it read Git status on this computer; it changes no files, Git, providers or publication.',
+  'Workspace trên máy này (chỉ đọc)': 'Workspace on this computer (read-only)',
+  'Kiểm tra workspace': 'Check workspace',
+  'Kiểm tra lại workspace': 'Check workspace again',
+  'Chưa kiểm tra workspace. Bấm “Kiểm tra workspace” để đọc trạng thái Git trên máy này (chỉ đọc).':
+    'Workspace not checked. Press “Check workspace” to read Git status on this computer (read-only).',
+  'Kết quả kiểm tra trước đã bị xóa vì dữ liệu, địa chỉ hoặc workspace có thể đã đổi. Bấm kiểm tra lại khi cần.':
+    'The previous check result was cleared because data, address or workspace may have changed. Check again when needed.',
+  'Đang đọc trạng thái Git trên máy này…':
+    'Reading Git status on this computer…',
+  'Đã kiểm tra cục bộ: workspace Git đúng thư mục, nhánh main và repository khớp địa chỉ đã lưu; không có thay đổi cục bộ cần xem lại theo dữ liệu vừa đọc.':
+    'Checked locally: the Git workspace has the right folder, main branch and a repository matching the saved address; no local changes to review in the data just read.',
+  'Đã kiểm tra cục bộ, cần bạn xem lại: có file thay đổi hoặc commit mới so với bản theo dõi lưu trên máy. Tự xem và quyết định ở mục 07; trình hướng dẫn không commit hay push.':
+    'Checked locally, needs your review: there are changed files or new commits compared with the tracking copy stored on this computer. Review and decide yourself in section 07; the wizard does not commit or push.',
+  'Chưa sẵn sàng: không kiểm tra được workspace Git hoặc kết quả không khớp địa chỉ đã lưu. Xem hướng dẫn ở mục 07 (Git), sửa rồi bấm kiểm tra lại.':
+    'Not ready: the Git workspace could not be checked or does not match the saved address. See the guidance in section 07 (Git), fix it, then check again.',
+  'Chỉ là quan sát cục bộ lúc bạn bấm, không tự cập nhật. Không xác nhận GitHub, quyền truy cập, Pages, bảo mật hay website đã deploy.':
+    'Only a local observation at the moment you pressed; it does not update itself. It does not confirm GitHub, access, Pages, security or a deployed website.',
+  'Repository: tọa độ GitHub cấu hình trong Git cục bộ khớp địa chỉ đã lưu — không chứng minh repository tồn tại, chủ sở hữu hay quyền truy cập. origin/main: bản theo dõi lưu trên máy từ lần lấy về trước, không phải trạng thái GitHub mới nhất.':
+    'Repository: GitHub coordinates configured in local Git that match the saved address — this does not prove the repository exists, its owner or access. origin/main: the tracking copy stored on this computer from the last fetch, not the latest GitHub state.',
+  'Repository (cấu hình cục bộ)': 'Repository (local configuration)',
+  'HEAD cục bộ': 'Local HEAD',
+  'origin/main (bản lưu cục bộ)': 'origin/main (local cached copy)',
+  'Commit mới so với origin/main (bản lưu)':
+    'New commits compared with origin/main (cached copy)',
+  'File đã thay đổi': 'Changed files',
 };
 export const vietnameseErrors: Record<string, string> = {
   'Unsupported publication configuration':

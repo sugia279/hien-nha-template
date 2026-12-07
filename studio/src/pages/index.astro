@@ -1,6 +1,7 @@
 ---
 import { presets } from '../presets';
 import ContentEditor from '../components/ContentEditor.astro';
+import SetupWizard from '../components/SetupWizard.astro';
 ---
 
 <!doctype html>
@@ -10,7 +11,7 @@ import ContentEditor from '../components/ContentEditor.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="hien-nha-session" content="HIEN_NHA_SESSION_NONCE" />
-    <title>Bàn viết · Hiên Nhà</title>
+    <title>Nhà Tui Studio</title>
   </head>
   <body>
     <a class="skip" href="#editor">
@@ -18,7 +19,7 @@ import ContentEditor from '../components/ContentEditor.astro';
     </a>
     <header class="topbar">
       <a class="wordmark" href="/">
-        hiên nhà<span>BÀN VIẾT RIÊNG CỦA BẠN</span>
+        Nhà Tui<span>BÀN VIẾT RIÊNG CỦA BẠN</span>
       </a>
       <div class="save-tools">
         <label class="ui-language">
@@ -56,11 +57,12 @@ import ContentEditor from '../components/ContentEditor.astro';
       <main id="editor" class="editor" tabindex="-1">
         <div class="intro">
           <p class="eyebrow">MỘT GÓC NHỎ CỦA RIÊNG BẠN</p>
-          <h1>Dọn một hiên nhà.</h1>
+          <h1>Dọn nhà của bạn.</h1>
           <p>
             Chọn màu, đặt tên, thêm một chút mình. Mọi thay đổi ở đây thuộc
             repository của bạn.
           </p>
+          <SetupWizard />
         </div>
         <form id="design" autocomplete="off">
           <section aria-labelledby="preset-heading">
@@ -246,7 +248,7 @@ import ContentEditor from '../components/ContentEditor.astro';
         <section aria-labelledby="hosting-heading">
           <div class="section-title">
             <span>05</span>
-            <h2 id="hosting-heading">Địa chỉ của hiên nhà</h2>
+            <h2 id="hosting-heading">Địa chỉ nhà của bạn</h2>
           </div>
           <p>
             Địa chỉ lưu riêng với giao diện. Bước này chưa bật xuất bản hay thay
